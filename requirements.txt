@@ -1,9 +1,26 @@
 fastapi
 uvicorn[standard]
 python-dotenv
-requests
-pydantic
+
+# LangChain ecosystem
 langchain
+langchain-community
 langchain-google-genai
-faiss-cpu
-PyPDF2
+
+# Vector store: Chroma
+chromadb
+
+# PDF handling
+pypdf
+
+# HTTP requests
+requests
+
+# Embeddings / LLM integrations
+google-generativeai
+
+# Optional: If you use typing with models (already built into FastAPI but added for safety)
+pydantic
+
+# CORS middleware
+aiohttp

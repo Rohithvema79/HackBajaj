@@ -8,9 +8,9 @@ from pydantic import BaseModel, HttpUrl
 from typing import List
 from dotenv import load_dotenv
 
-from langchain.document_loaders import PyPDFLoader
+from langchain_community.document_loaders import PyPDFLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain.vectorstores import FAISS
+from langchain.vectorstores import Chroma  # ✅ Use Chroma
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain.chains import RetrievalQA
 
@@ -70,7 +70,9 @@ def generate_answers(pdf_path: str, questions: List[str]) -> List[str]:
     splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
     chunks = splitter.split_documents(documents)
 
-    db = FAISS.from_documents(chunks, embedding)
+    # ✅ Create Chroma vector store (in-memory)
+    db = Chroma.from_documents(documents=chunks, embedding=embedding)
+
     retriever = db.as_retriever(search_kwargs={"k": 5})
 
     qa_chain = RetrievalQA.from_chain_type(
