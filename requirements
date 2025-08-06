@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+requests
+pydantic
+langchain
+langchain-google-genai
+faiss-cpu
+PyPDF2
